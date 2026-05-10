@@ -1,0 +1,253 @@
+// ── Input ────────────────────────────────────────────────────────
+
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        accel-speed 0.2
+    }
+
+    mouse {
+        accel-speed -0.3
+        scroll-factor 1.5
+    }
+
+    trackball {
+        accel-speed -0.5
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+gestures {
+    hot-corners { off; }
+}
+
+// ── Workspaces ───────────────────────────────────────────────────
+
+workspace "1" { }
+workspace "2" { }
+workspace "3" { }
+workspace "4" { }
+
+// ── Outputs ──────────────────────────────────────────────────────
+
+output "eDP-1" {
+    mode "1920x1200@60.026"
+    scale 1
+    transform "normal"
+    position x=1400 y=1440
+}
+
+output "DP-2" {
+    mode "2560x1440@59.951"
+    scale 1
+    transform "normal"
+    position x=1080 y=0
+}
+
+output "HDMI-A-1" {
+    mode "1920x1080@60.000"
+    scale 1
+    transform "270"
+    position x=0 y=0
+}
+
+// ── Appearance ───────────────────────────────────────────────────
+
+cursor {
+    xcursor-size 24
+    xcursor-theme "capitaine-cursors"
+}
+
+overview {
+    backdrop-color "#222436"
+}
+
+layout {
+    gaps 6
+    background-color "transparent"
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-color "#fca7ea"
+        inactive-color "#1e2030"
+        urgent-color "#9b0000"
+    }
+
+    shadow {
+        off
+    }
+}
+
+// ── Autostart ────────────────────────────────────────────────────
+
+spawn-at-startup "env" "QT_QPA_PLATFORMTHEME=gtk3" "qs" "-c" "noctalia-shell"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+
+// ── Settings ─────────────────────────────────────────────────────
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
+
+animations {
+}
+
+// ── Window Rules ─────────────────────────────────────────────────
+
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match app-id="xdg-desktop-portal-gtk"
+    min-width 700
+    min-height 500
+    max-width 1000
+    max-height 800
+    open-floating true
+}
+
+// ── Keybinds ─────────────────────────────────────────────────────
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Launch
+    Mod+Return { spawn "alacritty"; }
+    Alt+Space { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+
+    Mod+Q repeat=false { close-window; }
+    Mod+W repeat=false { toggle-overview; }
+
+    // Volume — pamixer is preinstalled on CachyOS
+    XF86AudioRaiseVolume  { spawn-sh "pamixer -i 5"; }
+    XF86AudioLowerVolume  { spawn-sh "pamixer -d 5"; }
+    XF86AudioMute         { spawn-sh "pamixer -t"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn-sh "pamixer --default-source -t"; }
+
+    // Brightness
+    XF86MonBrightnessUp   { spawn-sh "brightnessctl set +5%"; }
+    XF86MonBrightnessDown { spawn-sh "brightnessctl set 5%-"; }
+
+    // Media
+    XF86AudioPlay  allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop  allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev  allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext  allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    // Focus — arrows
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+
+    // Focus — vim keys
+    Mod+H { focus-column-left; }
+    Mod+J { focus-window-down; }
+    Mod+K { focus-window-up; }
+    Mod+L { focus-column-right; }
+
+    // Move windows — arrows
+    Mod+Ctrl+Left  { move-column-left; }
+    Mod+Ctrl+Down  { move-window-down; }
+    Mod+Ctrl+Up    { move-window-up; }
+    Mod+Ctrl+Right { move-column-right; }
+
+    // Move windows — vim keys
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+J { move-window-down; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+L { move-column-right; }
+
+    Mod+Home      { focus-column-first; }
+    Mod+End       { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    // Monitor focus
+    Mod+Shift+Left  { focus-monitor-left; }
+    Mod+Shift+Down  { focus-monitor-down; }
+    Mod+Shift+Up    { focus-monitor-up; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+H     { focus-monitor-left; }
+    Mod+Shift+J     { focus-monitor-down; }
+    Mod+Shift+K     { focus-monitor-up; }
+    Mod+Shift+L     { focus-monitor-right; }
+
+    // Move to monitor
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    // Scroll wheel
+    Mod+Alt+WheelScrollDown       cooldown-ms=150 { focus-workspace-down; }
+    Mod+Alt+WheelScrollUp         cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollDown           { focus-column-right; }
+    Mod+WheelScrollUp             { focus-column-left; }
+    Mod+Shift+WheelScrollDown     { move-column-right; }
+    Mod+Shift+WheelScrollUp       { move-column-left; }
+
+    // Column management
+    Mod+BracketLeft  { consume-or-expel-window-left; } // Mod + '['
+    Mod+BracketRight { consume-or-expel-window-right; } // Mod + ']'
+
+    // Sizing
+    Mod+R       { switch-preset-column-width; }
+    Mod+F       { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+C       { center-column; }
+    Mod+Ctrl+C  { center-visible-columns; }
+    Mod+Minus   { set-column-width "-10%"; }
+    Mod+Equal   { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    // Floating
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+T       { toggle-window-floating; }
+
+    // Layout
+    Mod+Space { switch-layout "next"; }
+
+    // Screenshots;
+    Mod+Shift+S { screenshot; }
+
+    // Session
+    Mod+Shift+E { quit; }
+}
