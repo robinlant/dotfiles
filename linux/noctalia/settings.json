@@ -78,9 +78,6 @@
         }
     },
     "wallpaper": {
-        "directory": "/home/qmopy/source/dotfiles/shared/wallpaper",
-        "enabled": true,
-        "fillMode": "crop",
-        "setWallpaperOnAllMonitors": true
+        "enabled": false
     }
 }
