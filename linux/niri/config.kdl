@@ -124,6 +124,11 @@ layer-rule {
     place-within-backdrop true
 }
 
+layer-rule {
+    match namespace="^noctalia"
+    opacity 1.0
+}
+
 window-rule {
     geometry-corner-radius 10
     clip-to-geometry true
