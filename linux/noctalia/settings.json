@@ -65,11 +65,8 @@
         "enabled": false
     },
     "general": {
+        "enableBlurBehind": false,
         "enableShadows": false
-    },
-    "hooks": {
-        "enabled": true,
-        "startup": "qs -c noctalia-shell ipc call wallpaper set /home/qmopy/source/dotfiles/shared/wallpaper/hollow-knight.png"
     },
     "location": {
         "name": "Nuremberg, Germany",
