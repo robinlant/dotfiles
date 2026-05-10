@@ -109,7 +109,7 @@ spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs DP-2 /home/qmopy/source/dotfiles/shared/wallpaper/anime-girl-looking-at-violet-hour-tokyo-3b.jpg"
 spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs eDP-1 /home/qmopy/source/dotfiles/shared/wallpaper/anime-girl-looking-at-violet-hour-tokyo-3b.jpg"
-spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs HDMI-A-1 /home/qmopy/source/dotfiles/shared/wallpaper/flowers-vertical.jpg"
+spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs HDMI-A-1 /home/qmopy/source/dotfiles/shared/wallpaper/vertical-city.jpeg"
 
 // ── Settings ─────────────────────────────────────────────────────
 
