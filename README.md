@@ -1,6 +1,5 @@
 # My dotfiles
 
-- ghostty config
-- vscode settings.json
-- git .gitconfig
-- windows terminal settings.json
+- niri/noctalia dots in /linux
+- winterm in /windows
+- vsc, git, starship, wallpaper in /shared
