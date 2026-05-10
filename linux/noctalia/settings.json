@@ -62,8 +62,7 @@
         "useWallpaperColors": false
     },
     "dock": {
-        "displayMode": "auto_hide",
-        "enabled": true
+        "enabled": false
     },
     "general": {
         "enableShadows": false
