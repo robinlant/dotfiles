@@ -2,13 +2,12 @@
     // === Start ===
 
     // Theme & UI Elements
-    "workbench.colorTheme": "Pink Cat Boo",
+    "workbench.colorTheme": "Catppuccin Mocha",
     "workbench.iconTheme": "vscode-icons",
     "workbench.editor.showTabs": "multiple",
     "workbench.startupEditor": "none",
     "workbench.sideBar.location": "right",
     "workbench.editor.enablePreview": false,
-    "workbench.statusBar.visible": false,
     "workbench.tips.enabled": false,
     "breadcrumbs.enabled": false,
 
@@ -25,7 +24,9 @@
     // Font & Lines
     "editor.lineNumbers": "relative",
     "editor.lineHeight": 1.7,
-    "editor.fontFamily": "JetBrains Mono",
+    "editor.fontFamily": "'JetBrainsMono Nerd Font'",
+    "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'",
+    "editor.fontLigatures": true,
     "editor.fontSize": 14,
     "editor.tokenColorCustomizations": {
         "textMateRules": [
@@ -49,9 +50,8 @@
     "explorer.confirmDelete": false,
     "explorer.confirmDragAndDrop": false,
     "explorer.confirmPasteNative": false,
-    "vsicons.presets.hideExplorerArrows": true,
     "workbench.tree.renderIndentGuides": "none",
-    "workbench.tree.indent": 12,
+    "workbench.tree.indent": 12
 
     // === End ===
 }

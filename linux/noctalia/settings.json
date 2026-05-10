@@ -1,0 +1,83 @@
+{
+    "settingsVersion": 59,
+    "appLauncher": {
+        "terminalCommand": "alacritty -e"
+    },
+    "bar": {
+        "backgroundOpacity": 0,
+        "barType": "floating",
+        "density": "comfortable",
+        "useSeparateOpacity": true,
+        "fontScale": 1.05,
+        "showCapsule": false,
+        "showOutline": false,
+        "contentPadding": 2,
+        "widgetSpacing": 6,
+        "marginHorizontal": 0,
+        "marginVertical": 0,
+        "frameThickness": 0,
+        "widgets": {
+            "center": [
+                {
+                    "id": "Workspace",
+                    "characterCount": 2,
+                    "hideUnoccupied": false,
+                    "labelMode": "index"
+                }
+            ],
+            "left": [
+                {
+                    "id": "ControlCenter",
+                    "icon": "menu"
+                },
+                {
+                    "id": "SystemMonitor",
+                    "compactMode": false,
+                    "showCpuUsage": true,
+                    "showCpuTemp": false,
+                    "showMemoryAsPercent": true,
+                    "showMemoryUsage": true
+                },
+                {
+                    "id": "MediaMini",
+                    "hideMode": "hidden",
+                    "showAlbumArt": false,
+                    "showVisualizer": false
+                }
+            ],
+            "right": [
+                { "id": "Tray", "drawerEnabled": true },
+                { "id": "NotificationHistory", "hideWhenZero": true, "showUnreadBadge": true },
+                { "id": "Battery", "displayMode": "icon-always" },
+                { "id": "Volume", "displayMode": "alwaysShow" },
+                { "id": "Brightness", "displayMode": "alwaysShow" },
+                { "id": "Clock", "formatHorizontal": "HH:mm" }
+            ]
+        }
+    },
+    "colorSchemes": {
+        "darkMode": true,
+        "syncGsettings": true,
+        "predefinedScheme": "Catppuccin",
+        "useWallpaperColors": false
+    },
+    "dock": {
+        "enabled": false
+    },
+    "general": {
+        "enableBlurBehind": false,
+        "enableShadows": false
+    },
+    "location": {
+        "name": "Nuremberg, Germany",
+        "weatherEnabled": true
+    },
+    "notifications": {
+        "saveToHistory": {
+            "normal": false
+        }
+    },
+    "wallpaper": {
+        "enabled": false
+    }
+}
