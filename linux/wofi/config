@@ -1,0 +1,11 @@
+width=560
+height=430
+location=center
+prompt=Search
+term=alacritty
+allow_images=true
+hide_scroll=true
+insensitive=true
+matching=fuzzy
+gtk_dark=true
+no_actions=true

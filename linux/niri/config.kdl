@@ -14,8 +14,9 @@ input {
     }
 
     mouse {
-        accel-speed -0.3
-        scroll-factor 1.5
+        accel-speed -0.7
+        accel-profile "adaptive"
+        scroll-factor 2.0
     }
 
     trackball {
@@ -42,20 +43,13 @@ output "eDP-1" {
     mode "1920x1200@60.026"
     scale 1
     transform "normal"
-    position x=1400 y=1440
-}
-
-output "DP-2" {
-    mode "2560x1440@59.951"
-    scale 1
-    transform "normal"
-    position x=1080 y=0
+    position x=1920 y=-120
 }
 
 output "HDMI-A-1" {
     mode "1920x1080@60.000"
     scale 1
-    transform "270"
+    transform "normal"
     position x=0 y=0
 }
 
@@ -104,10 +98,10 @@ layout {
 spawn-at-startup "env" "QT_QPA_PLATFORMTHEME=gtk3" "qs" "-c" "noctalia-shell"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
+spawn-at-startup "kanshi"
 
 // Wallpaper
 spawn-at-startup "awww-daemon"
-spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs DP-2 /home/qmopy/source/dotfiles/shared/wallpaper/anime-girl-looking-at-violet-hour-tokyo-3b.jpg"
 spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs eDP-1 /home/qmopy/source/dotfiles/shared/wallpaper/anime-girl-looking-at-violet-hour-tokyo-3b.jpg"
 spawn-at-startup "sh" "-c" "sleep 1 && awww img --outputs HDMI-A-1 /home/qmopy/source/dotfiles/shared/wallpaper/dark-cat.png"
 
