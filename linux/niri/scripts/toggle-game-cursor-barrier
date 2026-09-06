@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+output="eDP-1"
+normal_x="1920"
+barrier_x="1921"
+y="-120"
+
+current_x="$(niri msg -j outputs | jq -r --arg output "$output" '.[$output].logical.x // empty')"
+
+if [ "$current_x" = "$barrier_x" ]; then
+    niri msg output "$output" position set "$normal_x" -- "$y"
+    notify-send "Game cursor barrier" "Off"
+else
+    niri msg output "$output" position set "$barrier_x" -- "$y"
+    notify-send "Game cursor barrier" "On"
+fi

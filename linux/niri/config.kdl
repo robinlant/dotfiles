@@ -43,14 +43,21 @@ output "eDP-1" {
     mode "1920x1200@60.026"
     scale 1
     transform "normal"
-    position x=1920 y=-120
+    position x=0 y=0
+}
+
+output "DP-2" {
+    mode "2560x1440@59.951"
+    scale 1
+    transform "normal"
+    position x=1080 y=0
 }
 
 output "HDMI-A-1" {
     mode "1920x1080@60.000"
     scale 1
-    transform "normal"
-    position x=0 y=0
+    transform "270"
+    position x=0 y=-240
 }
 
 // ── Appearance ───────────────────────────────────────────────────
@@ -141,6 +148,13 @@ window-rule {
     max-width 1000
     max-height 800
     open-floating true
+}
+
+window-rule {
+    match app-id=r#"^steam_app_[0-9]+$"#
+    default-column-width { proportion 1.0; }
+    open-maximized-to-edges true
+    open-fullscreen false
 }
 
 // ── Keybinds ─────────────────────────────────────────────────────
@@ -234,8 +248,8 @@ binds {
 
     // Sizing
     Mod+R       { switch-preset-column-width; }
-    Mod+F       { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
+    Mod+F allow-inhibiting=false       { maximize-column; }
+    Mod+Shift+F allow-inhibiting=false { fullscreen-window; }
     Mod+C       { center-column; }
     Mod+Ctrl+C  { center-visible-columns; }
     Mod+Minus   { set-column-width "-10%"; }
