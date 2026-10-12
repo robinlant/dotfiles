@@ -11,3 +11,4 @@ alias d docker
 
 # Convenience
 alias tmp 'cd $(mktemp -d)'
+alias cc claude

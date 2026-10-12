@@ -102,7 +102,7 @@ layout {
 
 // ── Autostart ────────────────────────────────────────────────────
 
-spawn-at-startup "env" "QT_QPA_PLATFORMTHEME=gtk3" "qs" "-c" "noctalia-shell"
+spawn-at-startup "noctalia"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "/usr/lib/polkit-kde-authentication-agent-1"
 spawn-at-startup "kanshi"
@@ -151,6 +151,13 @@ window-rule {
 }
 
 window-rule {
+    match app-id="dev.noctalia.Noctalia"
+    open-floating true
+    default-column-width { fixed 1080; }
+    default-window-height { fixed 920; }
+}
+
+window-rule {
     match app-id=r#"^steam_app_[0-9]+$"#
     default-column-width { proportion 1.0; }
     open-maximized-to-edges true
@@ -164,7 +171,7 @@ binds {
 
     // Launch
     Mod+Return { spawn "alacritty"; }
-    Alt+Space { spawn "qs" "-c" "noctalia-shell" "ipc" "call" "launcher" "toggle"; }
+    Alt+Space { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
 
     Mod+Q repeat=false { close-window; }
     Mod+W repeat=false { toggle-overview; }
